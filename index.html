@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Guess the Number</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="wrap" style="display:flex;justify-content:center">
+        <div class="card" role="main" style="max-width:500px;width:100%;padding:24px">
+            <h1 style="text-align:center;margin:0 0 8px">Guess the Number</h1>
+            <p style="text-align:center;margin:0 0 20px;font-size:14px;color:var(--muted)">I'm thinking of a number between the range shown. You get 3 attempts per round.</p>
+
+            <div id="game">
+                <div class="problem" id="problemText" aria-live="polite" style="text-align:center;font-size:28px;font-weight:700;margin-bottom:20px">—</div>
+                <div id="extraHint" aria-live="polite" style="text-align:center;margin-bottom:20px;color:var(--muted);font-size:14px">—</div>
+
+                <div style="display:flex;gap:10px;margin-bottom:20px">
+                    <input id="guess" type="number" inputmode="numeric" autocomplete="off" placeholder="Enter your guess" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#e6eef6" />
+                    <button id="checkBtn" class="btn">Check</button>
+                    <button id="skipBtn" class="btn ghost">Skip</button>
+                </div>
+
+                <div id="message" class="msg" aria-live="assertive" style="display:none;margin-bottom:16px;text-align:center;padding:12px;border-radius:8px;font-size:14px"></div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+                    <div style="padding:14px;background:rgba(255,255,255,0.03);border-radius:8px;text-align:center;border:1px solid rgba(255,255,255,0.02)">
+                        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Attempts Left</div>
+                        <div style="font-size:22px;font-weight:700" id="attempts">3</div>
+                    </div>
+                    <div style="padding:14px;background:rgba(255,255,255,0.03);border-radius:8px;text-align:center;border:1px solid rgba(255,255,255,0.02)">
+                        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Score</div>
+                        <div style="font-size:22px;font-weight:700" id="score">0</div>
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+                    <button id="newGameBtn" class="btn ghost">New Game</button>
+                    <div style="font-size:13px">Range:
+                        <select id="difficulty" style="background:transparent;border:none;color:var(--accent);margin-left:6px;cursor:pointer;font-weight:600;font-size:13px">
+                            <option value="1:10">Easy (1–10)</option>
+                            <option value="1:20" selected>Normal (1–20)</option>
+                            <option value="1:50">Hard (1–50)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <footer style="margin-top:20px;text-align:center;font-size:12px;color:var(--muted)">Correct guess +5 points. Skip reveals the number.</footer>
+        </div>
+    </div>
+
+    <div style="text-align:center;margin-top:24px">
+        <a href="index2.html" class="btn" style="display:inline-flex;text-decoration:none;margin-bottom:20px">→ Personal Finance Tracker</a>
+    </div>
+
+    <script src="app/script.js"></script>
+</body>
+</html>
